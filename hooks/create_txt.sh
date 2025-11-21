@@ -15,6 +15,6 @@ echo "[create_txt] Using Terraform directory: ${TF_DIR}" >&2
 terraform -chdir="${TF_DIR}" init -input=false
 
 # Apply DNS TXT record with the challenge
-terraform -chdir="${TF_DIR}" apply       -input=false       -auto-approve       -var="challenge=${CERTBOT_VALIDATION}"
+terraform -chdir="${TF_DIR}" apply   -input=false   -auto-approve   -var="challenge=${CERTBOT_VALIDATION}"
 
 echo "[create_txt] TXT record created for ACME challenge" >&2

@@ -1,5 +1,11 @@
 # Example values – CHANGE THESE
 zone_id     = "YOUR_DESIGNATE_ZONE_ID"
+
+# For a wildcard covering *.example.com and example.com itself:
+# base_domain = "example.com"
+#
+# For a single host like test.example.com:
+# base_domain = "test.example.com"
 base_domain = "example.com"
 
 # Optional overrides

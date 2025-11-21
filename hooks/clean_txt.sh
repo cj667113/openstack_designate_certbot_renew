@@ -11,6 +11,6 @@ echo "[clean_txt] Using Terraform directory: ${TF_DIR}" >&2
 terraform -chdir="${TF_DIR}" init -input=false
 
 # Destroy the DNS TXT record
-terraform -chdir="${TF_DIR}" destroy       -input=false       -auto-approve       -var="challenge=${CERTBOT_VALIDATION}"
+terraform -chdir="${TF_DIR}" destroy   -input=false   -auto-approve   -var="challenge=${CERTBOT_VALIDATION}"
 
 echo "[clean_txt] TXT record removed for ACME challenge" >&2

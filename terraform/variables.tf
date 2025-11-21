@@ -9,7 +9,7 @@ variable "zone_id" {
 }
 
 variable "base_domain" {
-  description = "Base domain name (e.g. example.com)"
+  description = "Base domain name (e.g. example.com or test.example.com)"
   type        = string
 }
 
