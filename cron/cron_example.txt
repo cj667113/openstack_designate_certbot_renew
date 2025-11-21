@@ -1,0 +1,17 @@
+# Example cron entry (run as root)
+@daily certbot certonly \
+  --manual \
+  --preferred-challenges dns \
+  --manual-auth-hook /opt/certbot_dns/hooks/create_txt.sh \
+  --manual-cleanup-hook /opt/certbot_dns/hooks/clean_txt.sh \
+  --agree-tos \
+  --email you@example.com \
+  -d "*.example.com" \
+  --force-renewal \
+  && cp -f /etc/letsencrypt/live/example.com/*.pem /opt/certificates/ \
+  && ansible-playbook \
+       -i /opt/certbot_dns/ansible/inventory.yaml.example \
+       /opt/certbot_dns/ansible/distribute_certs.yaml \
+       -u ubuntu \
+       --private-key /path/to/ansible_private_key \
+       --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'

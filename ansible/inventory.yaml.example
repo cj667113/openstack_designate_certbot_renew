@@ -1,0 +1,7 @@
+all:
+  hosts:
+    # Replace with your target hosts that should receive the certs
+    10.0.0.10:
+    10.0.0.11:
+    web1.example.com:
+    web2.example.com:

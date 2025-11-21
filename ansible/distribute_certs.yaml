@@ -1,0 +1,38 @@
+---
+- name: Distribute SSL/TLS certificates
+  hosts: all
+  gather_facts: false
+
+  vars:
+    # Directory on the *control* machine where certs are placed/copied after renewal
+    local_cert_dir: "{{ local_cert_dir | default('/opt/certificates') }}"
+
+    # Directory on the *remote* hosts where certs will live
+    remote_cert_dir: "{{ remote_cert_dir | default('/opt/certificates') }}"
+
+  tasks:
+    - name: Show running user on remote host (debug/logging)
+      command: whoami
+      changed_when: false
+      register: whoami
+
+    - name: Ensure remote certificate directory exists
+      file:
+        path: "{{ remote_cert_dir }}"
+        state: directory
+        mode: '0755'
+      become: true
+
+    - name: Copy fullchain.pem to remote host(s)
+      ansible.builtin.copy:
+        src: "{{ local_cert_dir }}/fullchain.pem"
+        dest: "{{ remote_cert_dir }}/fullchain.pem"
+        mode: '0644'
+      become: true
+
+    - name: Copy privkey.pem to remote host(s)
+      ansible.builtin.copy:
+        src: "{{ local_cert_dir }}/privkey.pem"
+        dest: "{{ remote_cert_dir }}/privkey.pem"
+        mode: '0600'
+      become: true

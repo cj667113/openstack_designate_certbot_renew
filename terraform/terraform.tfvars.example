@@ -1,0 +1,7 @@
+# Example values – CHANGE THESE
+zone_id     = "YOUR_DESIGNATE_ZONE_ID"
+base_domain = "example.com"
+
+# Optional overrides
+record_name = "_acme-challenge"
+record_ttl  = 10
