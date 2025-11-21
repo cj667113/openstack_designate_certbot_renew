@@ -1,4 +1,4 @@
-# openstack_designate_certbot_renew
+# openstack_designate_certbot_renewal
 
 Automate Let's Encrypt DNS-01 certificate renewal with:
 
